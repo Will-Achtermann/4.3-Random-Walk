@@ -6,17 +6,19 @@ public class RandomWalk {
     private int maxSteps;
     private int stepsTaken;
     private int boundry;
+    private int maxDistance;
     Random random = new Random();
     public RandomWalk(int max, int edge){
         this.maxSteps = max;
         this.boundry = edge;
-        this.xCoord = this.yCoord = this.stepsTaken = 0;
+        this.xCoord = this.yCoord = this.stepsTaken = this.maxDistance = 0;
     }
     public RandomWalk(int max, int edge, int xCoord, int yCoord){
         this.maxSteps = max;
         this.boundry = edge;
         this.xCoord = xCoord;
         this.yCoord = yCoord;
+        this.maxDistance = 0;
     }
     public String toString(){
         return "Steps: "+stepsTaken+"; Position: ("+this.xCoord+","+this.yCoord+")";
@@ -28,6 +30,13 @@ public class RandomWalk {
     public int getYCoord(){
         return this.yCoord;
     }
+    public int getstepsTaken(){
+        return this.stepsTaken;
+    }
+    public int getMaxDistance(){
+        return this.maxDistance;
+    }
+    
     public void takeStep(){
         switch (random.nextInt(3)){
             case 0:
@@ -55,9 +64,17 @@ public class RandomWalk {
     public boolean inBounds(){
         return Math.abs(this.xCoord) < Math.abs(this.boundry) && Math.abs(this.yCoord) < Math.abs(this.boundry);
     }
+    private int max(int num1, int num2){
+        if (num1 > num2){
+            return num1;
+        }else{
+            return num2;
+        }
+    }
     public void walk(){
         while (inBounds() == true && moreSteps() == true){
             takeStep();
+            maxDistance = Math.abs(max(this.xCoord, this.yCoord));
         }
     }
     

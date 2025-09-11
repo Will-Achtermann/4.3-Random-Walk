@@ -38,7 +38,10 @@ public static void main (String[] args){
     RandomWalk walker = new RandomWalk(20, 10);
     walker.walk();
     System.out.println(walker);
+    System.out.println("Max Distance: "+walker.getMaxDistance());
 
     DrunkenWalk.simulateDrunks(20, 10, 100);
+
+    Collisions.simulateParticles();
     }
 }
